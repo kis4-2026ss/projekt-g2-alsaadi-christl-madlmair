@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Cave Quest</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game-panel" aria-label="Textadventure mit KI-Quests">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">KI-Textadventure</p>
+            <h1>AI Cave Quest</h1>
+          </div>
+          <div class="model-pill" id="modelPill">KI wird geprueft</div>
+        </header>
+
+        <section class="adventure-grid">
+          <section class="terminal-panel" aria-label="Adventure Terminal">
+            <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
+
+            <form class="command-form" id="commandForm">
+              <span aria-hidden="true">&gt;</span>
+              <input
+                id="commandInput"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Befehl eingeben, z.B. look, go north, take torch, quest"
+              />
+              <button class="primary" type="submit">OK</button>
+            </form>
+          </section>
+
+          <aside class="side-panel" aria-label="Spielstatus">
+            <section class="status-grid">
+              <div class="stat">
+                <span>HP</span>
+                <strong id="hpValue">10</strong>
+              </div>
+              <div class="stat">
+                <span>Energie</span>
+                <strong id="energyValue">8</strong>
+              </div>
+              <div class="stat">
+                <span>Gold</span>
+                <strong id="goldValue">2</strong>
+              </div>
+              <div class="stat">
+                <span>Ruf</span>
+                <strong id="reputationValue">0</strong>
+              </div>
+            </section>
+
+            <section class="info-block">
+              <p class="eyebrow">Ort</p>
+              <h2 id="locationName">Hoehleneingang</h2>
+              <p id="exitList">Ausgaenge: north</p>
+            </section>
+
+            <section class="info-block">
+              <p class="eyebrow">Inventar</p>
+              <p id="inventoryList">leer</p>
+            </section>
+
+            <section class="info-block">
+              <p class="eyebrow">Aktuelle KI-Quest</p>
+              <h2 id="questTitle">Keine</h2>
+              <p id="questObjective">Tippe quest, um Qwen als Spielleiter zu fragen.</p>
+            </section>
+
+            <div class="quick-actions">
+              <button class="secondary" id="lookButton" type="button">Look</button>
+              <button class="secondary" id="questButton" type="button">KI-Quest</button>
+              <button class="secondary" id="resetButton" type="button">Neustart</button>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
